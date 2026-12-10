@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0D2B55">
   <meta name="description" content="SLMO Portal – lestvica, rezultati, turnirji in ekipe Severovzhodne lige v mini odbojki.">
-  <title>SLMO Portal 3.0 Beta</title>
+  <title>SLMO Portal 3.1</title>
   <link rel="icon" href="assets/slmo-logo-symbol.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -14,13 +14,14 @@
     <div class="container header-inner">
       <a class="brand" href="#domov" aria-label="SLMO Portal">
         <img src="assets/slmo-logo-symbol.png" alt="">
-        <span><strong>SLMO Portal</strong><small>Severovzhodna liga v mini odbojki · 3.0 Beta</small></span>
+        <span><strong>SLMO Portal</strong><small>Severovzhodna liga v mini odbojki · 3.1</small></span>
       </a>
       <button id="menuButton" class="menu-button" aria-expanded="false" aria-controls="mainNav">☰</button>
       <nav id="mainNav" class="main-nav">
         <a href="#domov">Domov</a>
         <a href="#lestvica">Lestvica</a>
         <a href="#rezultati">Rezultati</a>
+        <a href="#finale">Končne uvrstitve</a>
         <a href="#turnirji">Turnirji</a>
         <a href="#ekipe">Ekipe</a>
       </nav>
@@ -46,32 +47,16 @@
     </section>
 
     <section class="container dashboard" aria-label="Povzetek sezone">
-      <article class="dashboard-card leader-card">
-        <div class="card-icon">🏆</div><span>Vodilna ekipa</span>
-        <button id="leaderButton" class="value-link">–</button>
-      </article>
-      <article class="dashboard-card">
-        <div class="card-icon">📅</div><span>Naslednji turnir</span>
-        <button id="nextTournamentButton" class="value-link">–</button>
-      </article>
-      <article class="dashboard-card">
-        <div class="card-icon">🏐</div><span>Zadnja tekma</span>
-        <strong id="lastMatch">–</strong>
-      </article>
-      <article class="dashboard-card">
-        <div class="card-icon">👥</div><span>Število ekip</span>
-        <strong id="teamCount">–</strong>
-      </article>
-      <article class="dashboard-card form-card">
-        <div class="card-icon">🔥</div><span>Ekipa v formi</span>
-        <button id="formTeamButton" class="value-link">–</button>
-      </article>
+      <article class="dashboard-card"><div class="card-icon">📅</div><span id="nextLabel">Naslednji turnirji</span><div id="nextTournaments">–</div></article>
+      <article class="dashboard-card"><div class="card-icon">👥</div><span>Število ekip</span><strong id="teamCount">–</strong></article>
+      <article class="dashboard-card"><div class="card-icon">🏐</div><span>Odigrane tekme – redni del</span><strong id="playedCount">–</strong><progress id="playedProgress" value="0" max="28"></progress></article>
+      <article class="dashboard-card"><div class="card-icon">🏆</div><span>Zaključni turnir</span><a class="value-link" href="#finale">Finale SLMO</a><small id="finalSummary">Boj za končne uvrstitve</small></article>
     </section>
 
     <section class="section home-live">
       <div class="container home-grid">
         <article class="panel">
-          <div class="panel-heading"><div><span class="eyebrow">Top 5</span><h2>Trenutna lestvica</h2></div><a href="#lestvica">Celotna lestvica →</a></div>
+          <div class="panel-heading"><div><span class="eyebrow">Top 5</span><h2>Lestvica rednega dela</h2></div><a href="#lestvica">Celotna lestvica →</a></div>
           <div id="homeStandings" class="mini-standings"></div>
         </article>
         <article class="panel">
@@ -84,7 +69,7 @@
     <section id="lestvica" class="section alt">
       <div class="container">
         <div class="section-heading">
-          <div><span class="eyebrow">Tekmovanje</span><h2>Lestvica</h2></div>
+          <div><span class="eyebrow">Tekmovanje</span><h2>Lestvica rednega dela</h2></div>
           <span id="dataStatus" class="status-pill loading">Nalagam podatke …</span>
         </div>
         <div class="table-card">
@@ -98,7 +83,17 @@
             </table>
           </div>
         </div>
-        <p class="fine-print">Začasno razvrščanje: zmage, nato ligaške točke, nato količnik točk.</p>
+        <p class="fine-print">Razvrščanje: zmage, nato ligaške točke, nato količnik točk.</p>
+      </div>
+    </section>
+
+    <section id="finale" class="section">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">7. turnir</span><h2>Zaključni turnir in končne uvrstitve</h2></div></div>
+        <p class="section-intro">Prve štiri ekipe rednega dela igrajo za mesta 1–4, preostale štiri za mesta 5–8. Vsaka ekipa začne z nič točkami in odigra tri tekme.</p>
+        <p id="finalNotice" class="fine-print">Končne uvrstitve bodo znane po zaključnem turnirju.</p>
+        <div id="finalGroups" class="home-grid"></div>
+        <article class="panel final-ranking"><h3>Končne uvrstitve SLMO <span data-season></span></h3><div id="finalRanking" class="mini-standings"></div></article>
       </div>
     </section>
 
@@ -132,7 +127,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/slmo-logo-symbol.png" alt="">
-        <span><strong>SLMO Portal 3.0 Beta</strong><small>Powered by SLMO Center</small></span>
+        <span><strong>SLMO Portal 3.1</strong><small>Powered by SLMO Center</small></span>
       </div>
       <p>© Severovzhodna liga v mini odbojki</p>
     </div>
